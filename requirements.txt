@@ -1,0 +1,6 @@
+python-sat==1.9.dev27
+z3-solver==5.5.0.0
+numpy==2.5.5
+matplotlib==3.11.2
+pytest==9.2.0
+anthropic==2.20.0

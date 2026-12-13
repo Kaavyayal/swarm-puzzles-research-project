@@ -1,0 +1,32 @@
+<section id="setup">
+<h2>Giving one model the whole puzzle</h2>
+<div class="row">
+<div class="col">
+<h3>The same for every puzzle</h3>
+<ul>
+<li>Claude Sonnet 5, medium effort</li>
+<li>One attempt, no tools, no code</li>
+<li>Up to 128,000 output tokens, reasoning included</li>
+<li>The same instructions and answer format</li>
+</ul>
+</div>
+<div class="col">
+<h3>Never shown to the model</h3>
+<ul>
+<li>The secret code</li>
+<li>The difficulty label or conflict count</li>
+<li>Anything from the solver</li>
+</ul>
+</div>
+</div>
+<p class="key">Answers are scored as solved, wrong, invalid (malformed) or missing (no answer within the budget).</p>
+<aside>[1 min, starts at 19:30]
+
+This is a baseline: one model, full information.
+
+Tools are switched off, because with code it could simply run a SAT solver.
+
+The answer is a signed list, such as 1, minus 2, 3. That way each switch is named, and a miscounted string of zeros and ones doesn’t ruin a good answer.
+
+One detail I had to fix: the command-line tool continues a reply after it hits the output cap, up to four parts. I found that in a pilot on separate puzzles, and set the cap so the total is the same for every puzzle.</aside>
+</section>

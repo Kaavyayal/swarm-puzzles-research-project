@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\graphicspath{{../figures/}}
+\title{Hard Puzzle Generation for Distributed AI Agents}
+\author{}\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent We generate strict 3-SAT puzzles with exactly one solution, control their difficulty for a fixed SAT
+solver, split their clauses across three groups of four agents, and test one language model on the complete
+puzzles. The dataset has 50 certified puzzles: 15 easy, 15 medium, 10 hard and 10 size controls. Every one is
+proved unique by two solvers in a separate re-check, and every allocation passes the four required checks. Two
+results stand out. First, the recommended 20--60 variable range could not supply medium or hard puzzles: none of
+4{,}000 candidates at $n=60$ needed more than 211 conflicts. Second, being easy for the
+solver did not make a puzzle easy for the model. Claude Sonnet~5 solved 5 of 6 puzzles with 20--30 variables and none of the 44
+larger ones, including 10 controls that are easy for the solver but have 200 variables.
+\end{abstract}
+
+\section{Generating puzzles with one solution}
+A puzzle is a conjunction of $m$ clauses over $n$ bits. Each clause joins three literals on three distinct
+variables with OR. Generation has four steps.
+\begin{enumerate}\itemsep2pt
+\item Sample a secret code $x^*$ and split the variables at random into $K$ domains of near-equal size.
+\item Add random clauses that $x^*$ satisfies, up to $(m/n-0.25)\,n$ clauses.
+\item Ask a SAT solver for a solution $y\neq x^*$. If one exists, add a clause that $y$ violates and $x^*$ satisfies,
+then repeat. When the solver proves that none exists, $x^*$ is unique.
+\item Pad with more step-2 clauses to exactly $m$. Clauses that $x^*$ satisfies can only remove other
+solutions, so uniqueness is preserved.
+\end{enumerate}
+The blocking clause $\bigvee_i (x_i\neq x^*_i)$ exists only inside the solver and is never published.
+
+\textbf{Avoiding a leak.} Naive planting picks uniformly among the seven sign patterns that $x^*$ satisfies, so literals
+agree with $x^*$ more often than not, and a majority vote over signs reveals part of the code. We instead choose the
+number $t$ of true literals with weight $\binom{3}{t}q^t$ at $q=0.618$, which makes each literal agree with $x^*$
+half the time. In a sweep at $n=200$, majority vote recovered 48\% of bits at $q=0.618$, no better than chance,
+against 58\% at $q=0.8$.
+
+\textbf{Certification.} The generator's own proof uses Glucose and, for expensive candidates, CaDiCaL. A separate
+command then reloads every published file and repeats the three-step check with MiniSat, CaDiCaL and Z3. MiniSat and
+CaDiCaL proved all 50 unique. Z3 proved 41 and timed out after 10 seconds on 9 of the 10 hard puzzles; no
+solver disagreed. Unit tests also compare the checkers with exhaustive enumeration on 300 small formulas
+that have zero, one or many solutions. Three small examples with 4, 6 and 9 variables are in
+\texttt{examples/examples.md}.
+
+\textbf{Rejections.} Every candidate is logged (Table~\ref{tab:rej}). Budgets are counted in conflicts, not seconds,
+so a candidate's fate does not depend on machine speed.
+
+\begin{table}[h]\centering\small
+\caption{What happened to the 242 candidates. ``Surplus'' candidates passed after their quota was full.}\label{tab:rej}
+\begin{tabular}{lrrrrrrr}\toprule
+Split & Tried & Kept & Surplus & Clause budget & First run & Median run & Uniqueness\\
+ & & & & exceeded & out of band & out of band & timeout\\\midrule
+Easy & 44 & 15 & 22 & 7 & 0 & 0 & 0\\
+Medium & 40 & 15 & 12 & 0 & 12 & 1 & 0\\
+Hard & 126 & 10 & 2 & 0 & 43 & 7 & 64\\
+Control & 32 & 10 & 12 & 0 & 8 & 2 & 0\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Measuring and controlling hardness}
+Hardness is the conflict count of Glucose~4.1 (PySAT 1.9.dev27, default settings) solving the published clauses from
+scratch on an Apple M5. The solver is deterministic, but its count depends on how a formula is written down. We
+therefore also solve five scrambled copies, with variables renamed, signs flipped and clauses reordered. A puzzle is
+kept only if both its first run and the median of all six runs fall in the target band.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{1_hardness_knobs}
+\caption{Effect of one knob at a time, 15 seeds per setting, no filtering by band. Black points are medians. Two of the
+15 candidates at $n=400$ ran out of budget and are missing, so that median is probably too low.}\label{fig:knobs}
+\end{figure}
+
+\textbf{What the knobs do} (Figure~\ref{fig:knobs}). Median conflicts rise from 5 at $n=20$ to about 63{,}000 at
+$n=400$. Raising $m/n$ from 4.4 to 10 at $n=200$ cuts them from about 1{,}500 to 38, because extra clauses let the
+solver rule out options sooner. Raising coupling from 0.1 to 0.7 increases them about 36-fold, from 357 to 13{,}003,
+and they level off after that: puzzles that nearly split into separate parts are easier.
+
+\textbf{The recommended size range is too small.} At $n=60$ we generated 4{,}000 candidates across two ratios and two
+couplings. Of these, 3{,}647 were unique, the largest conflict count was 211, and none reached the medium band. We
+kept the bands and enlarged the puzzles instead: $n=200$--$250$ for medium and $400$--$425$ for hard. All three
+levels use the same generator, $m/n=4.4$ and $\rho=0.30$, so size is the only generation setting that differs
+between them.
+
+\begin{table}[h]\centering\small
+\caption{Dataset. Conflicts and times are from the first Glucose run.}\label{tab:data}
+\begin{tabular}{lrrrrrrr}\toprule
+Split & Puzzles & $n$ & $m/n$ & Min conflicts & Median & Max & Median time\\\midrule
+Easy & 15 & 20--60 & 4.4 & 1 & 13 & 33 & 0.05 ms\\
+Medium & 15 & 200--250 & 4.4 & 1{,}059 & 3{,}645 & 9{,}412 & 35 ms\\
+Hard & 10 & 400--425 & 4.4 & 101{,}305 & 183{,}434 & 868{,}746 & 8.4 s\\
+Control & 10 & 200 & 8.0 & 4 & 54 & 81 & 0.2 ms\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Is this just one solver's opinion?} Conflict counts from the other solvers rank the 50 puzzles similarly: Spearman
+correlation with Glucose is 0.98 for MiniSat and 0.90 for CaDiCaL. Individual puzzles still move a lot
+(Figure~\ref{fig:data}). One hard puzzle took CaDiCaL fewer than 10{,}000 conflicts, and scrambled copies of a single
+puzzle can differ by more than a factor of ten. The levels are meaningful as groups, less so puzzle by puzzle.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.49\linewidth]{2_dataset_effort}\hfill
+\includegraphics[width=.49\linewidth]{3_second_solver}
+\caption{Left: conflicts per puzzle; lines span the scrambled copies. Right: the same puzzles under two other
+solvers.}\label{fig:data}
+\end{figure}
+
+\section{Dividing the clues}
+The number of groups $K$ and agents per group $A_k$ are independent inputs; we use $K=3$, $A_k=4$. While clauses are
+generated, each new one is made local or cross-domain, whichever keeps the running cross-domain fraction at $\rho$. The
+measured coupling of the published puzzles is 0.300--0.307 against a target of $0.30\pm0.02$. Each clause goes to the
+group owning most of its variables, with ties broken at random, and each group's clauses are shuffled and dealt evenly
+to its agents.
+
+\begin{figure}[h]\centering
+\includegraphics[width=.8\linewidth]{4_allocation}
+\caption{One easy puzzle ($n=30$, 132 clauses). Agents mostly see their own domain. The faint off-diagonal cells are the
+cross-domain clauses that tie the groups together.}\label{fig:alloc}
+\end{figure}
+
+All 50 allocations pass the four checks: every clause is assigned once, the union is the full puzzle, no agent holds
+everything, and each group's clues allow at least two local solutions. Tests confirm that the checks fail on
+allocations broken on purpose.
+
+Check (iv) is a weak requirement, so we also count how many of its variables a group can already fix alone. The
+median is zero for easy, medium and hard, but about half for the control puzzles. Dense puzzles leak information to
+single groups even though they pass.
+
+\textbf{Impossible configurations.} These are rejected or flagged with a reason. With $K=1$ the only group holds the whole
+puzzle and knows the answer. With $\rho=0$ the groups are independent, so a unique puzzle makes every group unique and
+check (iv) must fail. Very small domains run out of distinct local clauses: $n=9$, $K=3$, $\rho=0.3$ needs 28 but
+only 21 exist.
+
+\section{One model, the complete puzzle}
+\textbf{Setup.} Claude Sonnet~5 at medium effort received $n$ and the full clause list, with no label, solver output or solution.
+Each puzzle got one attempt, no tools, and at most 128{,}000 output tokens including reasoning. Instructions and budget were
+the same for all levels. Calls went through headless Claude Code with all tools disabled.
+
+\begin{table}[h]\centering\small
+\caption{Results. ``All on'' counts wrong answers that set every switch to 1. CSR is the fraction of clauses satisfied,
+averaged over wrong answers.}\label{tab:llm}
+\begin{tabular}{lrrrrrrrr}\toprule
+Split & Solved & Success [95\% CI] & Wrong & All on & Invalid & Missing & CSR & Median tokens\\\midrule
+Easy & 5/15 & 0.33 [0.15, 0.58] & 0 & 0 & 0 & 10 & -- & 128{,}000\\
+Medium & 0/15 & 0.00 [0.00, 0.20] & 13 & 9 & 2 & 0 & 0.884 & 18{,}697\\
+Hard & 0/10 & 0.00 [0.00, 0.28] & 10 & 9 & 0 & 0 & 0.872 & 1{,}424\\
+Control & 0/10 & 0.00 [0.00, 0.28] & 10 & 8 & 0 & 0 & 0.874 & 1{,}140\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Size, not solver effort.} The model solved 3 of 3 puzzles at $n=20$, 2 of 3 at $n=30$ and none at 40 or above. The
+control puzzles test the alternative explanation. They need 4--81 conflicts, inside the easy band, but have
+200 variables like the smallest medium puzzles. The model solved none of them, so low solver
+effort is not enough to make a puzzle easy for the model. Both 200-variable groups score zero, so this test cannot
+show whether conflicts matter at sizes the model can solve.
+
+\textbf{Two ways to fail.} On easy puzzles the model never gave a wrong answer. It either solved the puzzle or used the whole
+budget without replying, which happened 10 times. On the larger puzzles it usually stopped early. Of its 33 wrong
+answers, 26 were simply ``every switch on''. Some came with a note that the puzzle was too large to solve by hand.
+
+\textbf{High clause satisfaction is not near-success.} A random assignment satisfies $7/8=0.875$ of 3-SAT clauses on average, so
+averages of 0.87--0.88 mean little or no progress. A majority vote over literal signs, which needs no reasoning,
+scores 0.92--0.94. Wrong answers also differed from the true code in about half of all bits, as guesses would.
+
+\begin{figure}[h]\centering
+\includegraphics[width=.48\linewidth]{6_failed_csr}\hfill
+\includegraphics[width=.51\linewidth]{7_tokens}
+\caption{Left: clause satisfaction of wrong answers. Right: tokens used against size and solver effort. The controls
+(orange) share their solver effort with easy puzzles and their outcome with medium ones.}\label{fig:llm}
+\end{figure}
+
+\section{Limitations}
+\begin{itemize}\itemsep2pt
+\item \textbf{Small samples.} There are three puzzles per size in the easy split and 10--15 per level. The zeros have
+upper confidence limits of 20--28\%.
+\item \textbf{One model, one prompt, one effort setting, one attempt.} We do not know whether a larger budget would solve $n=40$--60.
+\item \textbf{Size and length move together.} More variables mean a longer clause list, and the controls have 1{,}600
+clauses against 880 for a medium puzzle of the same size. We cannot separate variable count from prompt length.
+\item \textbf{Selection.} Half of the hard candidates (64 of 126) hit the 2-million-conflict limit during uniqueness checking. Those
+that survive probably lean towards the easier end of the hard band.
+\item \textbf{Sampling leak.} At $q=1$ only 1 of 15 candidates reached uniqueness within the clause limit, so the sweep
+says little about naive planting itself.
+\item \textbf{Harness.} Claude Code adds a short wrapper of its own to each request and made small side calls to Claude
+Haiku~4.5. It also continues a reply that hits its per-response cap, up to four parts in total. We set that cap to a
+quarter of the budget so that the total is the same for every puzzle.
+\end{itemize}
+
+\section{What this means for the multi-agent study}
+The uniqueness and allocation guarantees hold, and one generator supplies puzzles from trivial to 869{,}000
+conflicts. But the solver-based levels are the wrong scale for choosing puzzles for language-model agents: medium and hard
+are both far past what this model can do alone. A study of collaboration needs a baseline that is neither 0 nor 1, which
+here means roughly 20--40 variables, with difficulty set by the model's own success rate. Coupling is the natural second
+knob, since it controls how much the groups must share.
+\end{document}

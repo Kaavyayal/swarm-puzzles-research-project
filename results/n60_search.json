@@ -1,0 +1,19 @@
+{
+ "n": 60,
+ "candidates": 4000,
+ "unique": 3647,
+ "max_conflicts": 211,
+ "in_medium": 0,
+ "conflicts_sorted_top10": [
+  160,
+  162,
+  168,
+  168,
+  178,
+  184,
+  188,
+  189,
+  207,
+  211
+ ]
+}

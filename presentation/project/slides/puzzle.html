@@ -1,0 +1,24 @@
+<section id="puzzle">
+<h2>What a puzzle looks like</h2>
+<div class="row">
+<div class="col">
+<h3>Warm-up: three switches</h3>
+<p class="mono">x1 XOR x2 = 1<br>x2 = 0<br>x3 = x1</p>
+<p>Only (1, 0, 1) works. Drop the second rule and (0, 1, 0) works too, so the answer is no longer unique.</p>
+</div>
+<div class="col">
+<h3>The real format: strict 3-SAT</h3>
+<p class="mono">(x1 OR NOT x3 OR x7)</p>
+<p>Each clause has three different variables joined by OR. A code wins only if every clause is true.</p>
+<p>No one-bit clues are used anywhere, because they would give away answers.</p>
+</div>
+</div>
+<p class="key">A puzzle is valid only if exactly one code satisfies every clause.</p>
+<aside>[1.5 min, starts at 2:00]
+
+The secret is a string of bits. Think of switches that are on or off.
+
+In the warm-up, rule two says switch two is off, rule one then makes switch one on, and rule three copies it to switch three. Remove the middle rule and there are two answers.
+
+The project uses 3-SAT. Every clause is an OR of exactly three different variables. A single clause tells you very little: it rules out one of the eight combinations of its three variables. The difficulty comes from combining hundreds of them.</aside>
+</section>

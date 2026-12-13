@@ -1,0 +1,79 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-13T00:19:39Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Hard puzzle generation for distributed AI agents",
+ "order": [
+  "cover",
+  "answer",
+  "puzzle",
+  "unique",
+  "example",
+  "leak",
+  "certify",
+  "measure",
+  "knobs",
+  "small",
+  "dataset",
+  "split",
+  "checks",
+  "setup",
+  "results",
+  "control",
+  "failures",
+  "limits",
+  "next",
+  "backup"
+ ],
+ "cover": "cover",
+ "sections": {
+  "intro": {
+   "description": "The question, the answer and what a puzzle is",
+   "start": "cover"
+  },
+  "gen": {
+   "description": "Generating puzzles with exactly one answer",
+   "start": "unique"
+  },
+  "hard": {
+   "description": "Measuring and controlling hardness",
+   "start": "measure"
+  },
+  "dist": {
+   "description": "Dividing clues among groups and agents",
+   "start": "split"
+  },
+  "llm": {
+   "description": "One model on the complete puzzle",
+   "start": "setup"
+  },
+  "end": {
+   "description": "Limits and next steps",
+   "start": "limits"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

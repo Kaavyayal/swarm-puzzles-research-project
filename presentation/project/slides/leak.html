@@ -1,0 +1,17 @@
+<section id="leak">
+<h2>Planting can leak the answer</h2>
+<p>Random clauses that agree with the secret code tilt towards it. Counting which sign each variable shows most often then reveals part of the answer without any reasoning.</p>
+<table>
+<tr><th style="width:46%">How clauses are sampled (n = 200)</th><th style="width:54%">Secret bits recovered by majority vote</th></tr>
+<tr><td><b>Balanced, q = 0.618 (used here)</b></td><td><b>48%, no better than a coin flip</b></td></tr>
+<tr><td>Partly balanced, q = 0.8</td><td>58%</td></tr>
+</table>
+<p>The fix is to pick clauses with one true literal more often, until each literal agrees with the secret code exactly half the time.</p>
+<aside>[1 min, starts at 7:00]
+
+This is a trap in the suggested starting method. If you only keep clauses the secret code satisfies, the signs lean towards the secret code. A model could score well just by counting.
+
+Weighting the number of true literals by powers of 0.618 cancels the lean. The number comes from solving for an agreement rate of exactly one half.
+
+I also tried fully naive sampling, q equal to 1. Only 1 of 15 candidates became unique within the clause limit, so I don’t quote a figure for it.</aside>
+</section>

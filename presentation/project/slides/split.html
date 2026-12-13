@@ -1,0 +1,20 @@
+<section id="split">
+<h2>Dividing the clues among twelve agents</h2>
+<div class="row">
+<img src="/_blob/9567bcd271addeda0f075985c057ed59" alt="Heat map of twelve agents by thirty variables. Each group of four agents mostly holds clauses about its own domain of ten variables, with a few clauses reaching into other domains." style="width:1180px; height:525px; object-fit:contain">
+<div class="col">
+<p><b>1.</b> Split variables into three domains.</p>
+<p><b>2.</b> Give each clause to the group that owns most of its variables.</p>
+<p><b>3.</b> Shuffle and deal evenly to four agents.</p>
+</div>
+</div>
+<p class="key">Coupling target 0.30 ± 0.02. Measured on the final puzzles: 0.300 to 0.307.</p>
+<p class="small">Shown: one easy puzzle with 30 variables and 132 clauses. Darker cells mean more clauses about that variable.</p>
+<aside>[2 min, starts at 16:00]
+
+Rows are agents, columns are variables. The dark blocks on the diagonal are each group’s own domain. The faint cells off the diagonal are cross-domain clauses. They’re what ties the groups together.
+
+Coupling is the share of clauses that touch more than one domain. The repair step adds clauses, which could pull coupling away from its target. So for each new clause I choose local or cross-domain by whichever keeps the running share on target, and that applies to repairs as well.
+
+The number of groups and the agents per group are separate inputs, and group sizes can differ.</aside>
+</section>

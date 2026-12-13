@@ -1,0 +1,30 @@
+<section id="checks">
+<h2>Checking the split</h2>
+<div class="row">
+<div class="col">
+<h3>All 50 allocations pass</h3>
+<ul>
+<li>Every clause is given out exactly once.</li>
+<li>All agents together rebuild the full puzzle.</li>
+<li>No agent holds everything.</li>
+<li>No group can settle its own variables alone: each has at least two local answers.</li>
+</ul>
+</div>
+<div class="col">
+<h3>Some settings cannot work</h3>
+<ul>
+<li><b>One group:</b> it holds every clue, so it knows the answer.</li>
+<li><b>Zero coupling:</b> groups are independent, so a unique puzzle makes each group unique.</li>
+<li><b>Tiny domains:</b> 9 variables in 3 groups needs 28 local clauses, but only 21 exist.</li>
+</ul>
+</div>
+</div>
+<p class="key">Passing is a low bar: in the dense control puzzles, a group can typically fix about half its variables alone.</p>
+<aside>[1.5 min, starts at 18:00]
+
+The tests also break allocations on purpose, by dropping a clause, duplicating one, or giving one agent everything, and confirm that the checks notice.
+
+The zero-coupling case is worth a moment. If no clause crosses groups, the puzzle is three separate puzzles. If the whole has one answer, each part must have one answer. So local ambiguity is impossible, and the check correctly fails.
+
+The fourth check only asks for two local answers, which is weak. So I also count how many variables a group can pin down alone. For easy, medium and hard the median is zero. For the dense controls it’s about half. A multi-agent study should watch that number.</aside>
+</section>

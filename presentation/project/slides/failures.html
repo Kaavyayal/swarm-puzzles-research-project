@@ -1,0 +1,23 @@
+<section id="failures">
+<h2>At scale, the model stops searching</h2>
+<div class="row">
+<img src="/_blob/cf80e005c00214c452d73d1fd5c67dbd" alt="Histogram of the fraction of clauses satisfied by 33 wrong answers. Most sit near 0.875, the score of a random guess. All fall below the majority vote average of 0.93." style="width:1060px; height:546px; object-fit:contain">
+<div class="col">
+<p class="num" style="color:#b8480f">26 of 33</p>
+<p>wrong answers were simply “every switch on”.</p>
+<p>The typical hard puzzle got about 1,400 tokens of work. The typical easy one used the full 128,000.</p>
+</div>
+</div>
+<p class="key">87% of clauses satisfied sounds close, but a random guess scores 87.5%. Counting signs scores 93%.</p>
+<aside>[2 min, starts at 24:00]
+
+This is the second required measure: how many clauses a wrong answer satisfies.
+
+Eighty-seven percent looks like near success. It isn’t. A three-part OR is false in only one of eight cases, so a random guess satisfies seven eighths, 87.5 percent.
+
+The dotted line is a simple majority vote: set each switch to the sign it shows most often. It beats almost everything the model did.
+
+When I looked at the raw answers, 26 of the 33 were all switches on. In several replies the model said the puzzle was too big to do by hand, then gave a default.
+
+So there are two kinds of failure: up to 60 bits it runs out of budget while trying, and at 200 or more it mostly doesn’t try. Anyone using clause satisfaction as a progress score should show the random baseline beside it.</aside>
+</section>

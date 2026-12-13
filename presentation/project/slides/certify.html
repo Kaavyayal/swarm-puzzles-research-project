@@ -1,0 +1,21 @@
+<section id="certify">
+<h2>How I know the puzzles are correct</h2>
+<table>
+<tr><th style="width:40%">Independent check, run on saved files</th><th style="width:60%">Result</th></tr>
+<tr><td>MiniSat</td><td>50 of 50 proved unique</td></tr>
+<tr><td>CaDiCaL</td><td>50 of 50 proved unique</td></tr>
+<tr><td>Z3</td><td>41 proved unique, 9 hard ones timed out, none disagreed</td></tr>
+<tr><td>Listing every code (small puzzles)</td><td>Matches the solvers on 300 formulas with 0, 1 or many answers</td></tr>
+</table>
+<h3>Every rejected candidate is logged</h3>
+<p>242 candidates were tried and 50 kept. The hard level was the most expensive: 126 candidates for 10 puzzles, and 64 of those ran out of solver budget during the uniqueness check.</p>
+<aside>[1.5 min, starts at 8:00]
+
+The generator proves uniqueness as it builds. Then a separate command reloads each file from disk and proves it again with other solvers. MiniSat plays no part in generation, so it is fully independent.
+
+Z3 ran out of its ten-second limit on nine of the ten hard puzzles. I report that as a timeout, not a pass.
+
+I also tested the checkers themselves on formulas that are not unique, because a checker that always says yes would pass otherwise.
+
+Budgets are counted in solver steps, not seconds, so the same candidates are accepted on any computer.</aside>
+</section>

@@ -1,0 +1,10 @@
+{
+ "solver": "Glucose 4.1 (PySAT name 'glucose4')",
+ "config": "PySAT defaults, non-incremental, no assumptions, conflict cap 1000000",
+ "python_sat": "1.9.dev27",
+ "z3": "5.5.0.0",
+ "python": "3.13.7",
+ "machine": "Apple M5",
+ "arch": "arm64",
+ "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+}

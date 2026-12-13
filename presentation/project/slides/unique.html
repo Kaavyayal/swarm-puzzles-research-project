@@ -1,0 +1,25 @@
+<section id="unique">
+<h2>Building a puzzle with one answer</h2>
+<div class="row">
+<div class="card"><h3>1. Plant</h3><p>Pick a secret code at random. Add random clauses that the code satisfies.</p></div>
+<div class="card"><h3>2. Search</h3><p>Ask a solver for any <b>other</b> code that fits, by blocking the secret one.</p></div>
+<div class="card"><h3>3. Repair</h3><p>Found one? Add a clause that it breaks and the secret code satisfies. Search again.</p></div>
+<div class="card"><h3>4. Stop and pad</h3><p>When the solver proves there is no other code, add valid clauses up to a fixed count.</p></div>
+</div>
+<p class="key">Planting gives at least one answer. The solver’s proof gives at most one.</p>
+<ul>
+<li>The blocking clause stays inside the solver and is never published as a clue.</li>
+<li>Padding is safe: clauses the secret code satisfies can only remove other answers.</li>
+</ul>
+<aside>[2 min, starts at 3:30]
+
+Planting a solution guarantees there is at least one answer, not that there is only one. So I use the solver to hunt for a second answer.
+
+Each time it finds one, I add a normal three-variable clause chosen to break that wrong answer while keeping the real one. This is targeted: every repair clause removes at least one known wrong answer.
+
+When the solver says no other answer exists, that is a proof, not a sample.
+
+I then pad to an exact number of clauses. That keeps the clause-to-variable ratio identical across difficulty levels, so it is not a hidden variable in the comparison.
+
+If asked why not just add random clauses until unique: near this ratio it takes many more clauses, and extra clauses make puzzles easier.</aside>
+</section>

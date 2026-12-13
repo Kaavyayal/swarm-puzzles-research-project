@@ -1,0 +1,22 @@
+<section id="dataset">
+<h2>The final dataset</h2>
+<div class="row">
+<img src="/_blob/1ea1de0fc5f5dded5e98147b1906bd2a" alt="Conflicts per puzzle for four groups. Easy and control sit below 100, medium between 1,000 and 10,000, hard above 100,000. Vertical lines show the range over scrambled copies." style="width:1050px; height:628px; object-fit:contain">
+<div class="col">
+<p><b>15 easy, 15 medium, 10 hard.</b> Same generator, clause ratio 4.4 and coupling 0.30. Only size differs.</p>
+<p style="color:#b8480f"><b>10 controls:</b> 200 bits like a medium puzzle, but as little solver effort as an easy one.</p>
+<p>Two other solvers rank the puzzles almost the same way: rank correlation 0.98 (MiniSat) and 0.90 (CaDiCaL).</p>
+</div>
+</div>
+<aside>[1.5 min, starts at 14:30]
+
+Each dot is one puzzle’s first run. The line is the range over its scrambled copies.
+
+The three levels are clearly separated as groups. Single puzzles move around, and some lines reach outside their band.
+
+I have ten hard puzzles, not fifteen. That’s the low end of the requested range, and it took about fifty minutes of computing on eight cores.
+
+The orange group is my addition. In the main dataset, hard puzzles are also big puzzles, so I couldn’t tell which one matters to a language model. The controls break that link: big but easy for the solver. Keep them in mind.
+
+There’s a backup slide with the second-solver charts.</aside>
+</section>

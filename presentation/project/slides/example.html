@@ -1,0 +1,22 @@
+<section id="example">
+<h2>A four-switch puzzle, solved by hand</h2>
+<div class="row">
+<p class="mono" style="width:760px">C1 &nbsp;NOT x3 OR x1 OR x4<br>C2 &nbsp;x2 OR NOT x3 OR NOT x1<br>C3 &nbsp;x3 OR NOT x4 OR NOT x2<br>C4 &nbsp;NOT x2 OR NOT x4 OR NOT x3<br>C5 &nbsp;x2 OR NOT x1 OR x3<br>C6 &nbsp;x4 OR NOT x2 OR NOT x1<br>C7 &nbsp;x3 OR x2 OR x1<br>C8 &nbsp;x4 OR NOT x2 OR x1</p>
+<ol style="flex:1">
+<li>Suppose x2 is on. C6 and C8 force x4 on. Then C3 and C4 contradict each other. So <b>x2 is off</b>.</li>
+<li>With x2 off, C2 and C5 contradict each other if x1 is on. So <b>x1 is off</b>.</li>
+<li>C7 now forces <b>x3 on</b>.</li>
+<li>C1 now forces <b>x4 on</b>.</li>
+</ol>
+</div>
+<p class="key">Answer: 0 0 1 1. Remove any one clause and a second answer appears.</p>
+<aside>[1.5 min, starts at 5:30]
+
+This one came out of the generator, and then I removed every clause it could do without.
+
+Walk through it: assume x2 is on, and look for trouble. C6 and C8 together say x4 must be on, whatever x1 is. C3 then needs x3 on and C4 needs x3 off. Contradiction, so x2 is off. The rest follows one step at a time.
+
+That “suppose, follow, contradict, back up” step is what a SAT solver calls a conflict. Counting conflicts is how I’ll measure difficulty.
+
+I checked this example by listing all 16 codes, with no solver. There are also 6- and 9-switch examples in the repository.</aside>
+</section>

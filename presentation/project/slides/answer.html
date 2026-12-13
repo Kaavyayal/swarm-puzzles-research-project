@@ -1,0 +1,16 @@
+<section id="answer">
+<h2>The question and the short answer</h2>
+<p>Can we generate puzzles with exactly one answer and controllable hardness, divide their clues among agents, and measure how well one AI model solves them whole?</p>
+<div class="row">
+<div class="card"><p class="num">50</p><h3>certified puzzles</h3><p>Each has exactly one solution, confirmed by two solvers. Every clue split passes all four checks.</p></div>
+<div class="card"><p class="num">0</p><h3>medium puzzles at 60 bits</h3><p>None of 4,000 candidates reached the medium band. Medium needed about 200 bits, hard about 400.</p></div>
+<div class="card"><p class="num hot">5 of 50</p><h3>solved by the model</h3><p>All five had 20 or 30 bits. Puzzles that were easy for the solver but large still defeated it.</p></div>
+</div>
+<aside>[1.5 min, starts at 0:30]
+
+The motivation: twelve agents, three groups of four, each holding part of the clues to a secret code. Before studying whether they can cooperate, we need puzzles we can trust.
+
+The short answer is yes for generation, hardness and distribution, with one surprise on each side. First, the suggested size of 20 to 60 bits is too small for the suggested difficulty bands. Second, the solver’s idea of difficulty was not a good guide to what the model could solve.
+
+I’ll spend most of the time on how I know these things are true.</aside>
+</section>

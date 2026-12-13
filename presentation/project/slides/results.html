@@ -1,0 +1,27 @@
+<section id="results">
+<h2>Success falls off between 20 and 40 bits</h2>
+<table>
+<tr><th style="width:18%">Level</th><th style="width:15%">Solved</th><th style="width:21%">95% interval</th><th style="width:14%">Wrong</th><th style="width:14%">Invalid</th><th style="width:18%">Missing</th></tr>
+<tr><td>Easy</td><td><b>5 of 15</b></td><td>15–58%</td><td>0</td><td>0</td><td>10</td></tr>
+<tr><td>Medium</td><td>0 of 15</td><td>0–20%</td><td>13</td><td>2</td><td>0</td></tr>
+<tr><td>Hard</td><td>0 of 10</td><td>0–28%</td><td>10</td><td>0</td><td>0</td></tr>
+<tr><td>Control</td><td>0 of 10</td><td>0–28%</td><td>10</td><td>0</td><td>0</td></tr>
+</table>
+<h3>Inside the easy level</h3>
+<div class="row">
+<div class="card"><h3>3 of 3</h3><p>20 bits</p></div>
+<div class="card"><h3>2 of 3</h3><p>30 bits</p></div>
+<div class="card"><h3>0 of 3</h3><p>40 bits</p></div>
+<div class="card"><h3>0 of 3</h3><p>50 bits</p></div>
+<div class="card"><h3>0 of 3</h3><p>60 bits</p></div>
+</div>
+<aside>[2 min, starts at 20:30]
+
+Five solved out of fifty, all in the easy level, all at 20 or 30 bits.
+
+The intervals are wide because the samples are small. Zero out of ten is still compatible with a true rate of up to about 28 percent.
+
+Look at the last column. On easy puzzles the model was never wrong. The ten failures are all “missing”: it spent the full 128,000 tokens and never gave an answer. So I can’t say it couldn’t solve 40 bits, only that it couldn’t within this budget.
+
+To a solver, every one of these easy puzzles is trivial, at most 33 conflicts.</aside>
+</section>

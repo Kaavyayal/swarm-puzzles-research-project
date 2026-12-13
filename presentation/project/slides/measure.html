@@ -1,0 +1,22 @@
+<section id="measure">
+<h2>Measuring hardness by solver conflicts</h2>
+<p>A conflict is a dead end: the solver’s guesses contradict a clause and it has to back up. More conflicts mean more search.</p>
+<table>
+<tr><th style="width:22%">Level</th><th style="width:38%">Target conflicts</th><th style="width:40%">What it means</th></tr>
+<tr><td>Easy</td><td>0–99</td><td>Little search</td></tr>
+<tr><td>Medium</td><td>1,000–9,999</td><td>Noticeable search</td></tr>
+<tr><td>Hard</td><td>100,000–999,999</td><td>Heavy search</td></tr>
+</table>
+<ul>
+<li>Fixed solver: Glucose 4.1, default settings, fresh run on the published clauses.</li>
+<li>Each puzzle is also solved as five scrambled copies: renamed, sign-flipped and reordered.</li>
+<li>Kept only if the first run <b>and</b> the median of all six are in the band.</li>
+</ul>
+<aside>[1.5 min, starts at 9:30]
+
+I used the bands from the brief unchanged.
+
+The solver is deterministic, so running it twice gives the same number. But rename the variables and the number changes, sometimes by more than ten times, even though the puzzle is logically identical. That is measurement noise.
+
+So I require the median over six presentations to be in the band as well. This rejected ten puzzles that had only landed in the band by luck.</aside>
+</section>
