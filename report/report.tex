@@ -41,7 +41,7 @@ against 58\% at $q=0.8$.
 
 \textbf{Certification.} The generator's own proof uses Glucose and, for expensive candidates, CaDiCaL. A separate
 command then reloads every published file and repeats the three-step check with MiniSat, CaDiCaL and Z3. MiniSat and
-CaDiCaL proved all 50 unique. Z3 proved 41 and timed out after 10 seconds on 9 of the 10 hard puzzles; no
+CaDiCaL proved all 50 unique. Z3 proved 41 and timed out after 10 seconds on 9 of the 10 hard puzzles (a rerun proved one more); no
 solver disagreed. Unit tests also compare the checkers with exhaustive enumeration on 300 small formulas
 that have zero, one or many solutions. Three small examples with 4, 6 and 9 variables are in
 \texttt{examples/examples.md}.
@@ -72,9 +72,9 @@ kept only if both its first run and the median of all six runs fall in the targe
 15 candidates at $n=400$ ran out of budget and are missing, so that median is probably too low.}\label{fig:knobs}
 \end{figure}
 
-\textbf{What the knobs do} (Figure~\ref{fig:knobs}). Median conflicts rise from 5 at $n=20$ to about 63{,}000 at
+\textbf{What the knobs do} (Figure~\ref{fig:knobs}). Median conflicts rise from about 6 at $n=20$ to about 63{,}000 at
 $n=400$. Raising $m/n$ from 4.4 to 10 at $n=200$ cuts them from about 1{,}500 to 38, because extra clauses let the
-solver rule out options sooner. Raising coupling from 0.1 to 0.7 increases them about 36-fold, from 357 to 13{,}003,
+solver rule out options sooner. Raising coupling from 0.1 to 0.7 increases them about 36-fold, from 358 to 13{,}003,
 and they level off after that: puzzles that nearly split into separate parts are easier.
 
 \textbf{The recommended size range is too small.} At $n=60$ we generated 4{,}000 candidates across two ratios and two

@@ -161,7 +161,7 @@ slide("certify", 1.5, "How I know the puzzles are correct", """
 <p>242 candidates were tried and 50 kept. The hard level was the most expensive: 126 candidates for 10 puzzles, and 64 of those ran out of solver budget during the uniqueness check.</p>
 """, """The generator proves uniqueness as it builds. Then a separate command reloads each file from disk and proves it again with other solvers. MiniSat plays no part in generation, so it is fully independent.
 
-Z3 ran out of its ten-second limit on nine of the ten hard puzzles. I report that as a timeout, not a pass.
+Z3 ran out of its ten-second limit on nine of the ten hard puzzles. I report that as a timeout, not a pass. That limit is in seconds, so a rerun can finish one more or one fewer.
 
 I also tested the checkers themselves on formulas that are not unique, because a checker that always says yes would pass otherwise.
 
@@ -191,7 +191,7 @@ slide("knobs", 2, "Three knobs that change hardness", f"""
 <h2>Three knobs that change hardness</h2>
 {img("knobs", 1664, 524, "Three charts of solver conflicts on a log scale. Conflicts rise with the number of variables, fall as clauses per variable increase, and rise with cross-domain coupling before levelling off.")}
 <div class="row">
-<p style="flex:1.7"><b>Size:</b> median conflicts go from 5 at 20 bits to about 63,000 at 400.</p>
+<p style="flex:1.7"><b>Size:</b> median conflicts go from about 6 at 20 bits to about 63,000 at 400.</p>
 <p style="flex:1"><b>More clauses:</b> easier, from about 1,500 down to 38.</p>
 <p style="flex:1"><b>More coupling:</b> harder, about 36 times from 0.1 to 0.7.</p>
 </div>

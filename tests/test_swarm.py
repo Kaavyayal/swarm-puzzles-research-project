@@ -1,5 +1,7 @@
 import json
 import random
+import subprocess
+import sys
 from itertools import product
 
 import pytest
@@ -22,6 +24,13 @@ def puzzles(n, count, **kw):
             pass
         i += 1
     return out
+
+
+def test_command_line_starts():
+    """Every subcommand must at least parse; a syntax error in __main__ would break them all."""
+    for cmd in ("examples", "sweep", "build", "verify", "evaluate", "analyze"):
+        r = subprocess.run([sys.executable, "-m", "swarm", cmd, "--help"], capture_output=True, text=True)
+        assert r.returncode == 0 and "usage" in r.stdout, r.stderr
 
 
 # --- Step 1: correctness and uniqueness -------------------------------------------------------

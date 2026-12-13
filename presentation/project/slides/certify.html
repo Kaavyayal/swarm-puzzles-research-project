@@ -13,7 +13,7 @@
 
 The generator proves uniqueness as it builds. Then a separate command reloads each file from disk and proves it again with other solvers. MiniSat plays no part in generation, so it is fully independent.
 
-Z3 ran out of its ten-second limit on nine of the ten hard puzzles. I report that as a timeout, not a pass.
+Z3 ran out of its ten-second limit on nine of the ten hard puzzles. I report that as a timeout, not a pass. That limit is in seconds, so a rerun can finish one more or one fewer.
 
 I also tested the checkers themselves on formulas that are not unique, because a checker that always says yes would pass otherwise.
 

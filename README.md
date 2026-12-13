@@ -10,7 +10,7 @@ solver, splits their clauses across groups of agents, and tests one LLM on the c
 
 ## Install
 
-Needs Python 3.10 or later.
+Needs Python 3.12 or later (the pinned numpy requires it).
 
 ```bash
 python3 -m venv .venv
@@ -64,7 +64,9 @@ python -m swarm evaluate --backend api --model claude-sonnet-5 --effort medium -
 Candidate `i` for size `n` in a split uses the seed string `<split>-<n>-<i>`, which is stored in the
 puzzle file. Limits are counted in solver conflicts, not seconds, so the same candidates are accepted
 on any machine with the pinned package versions. LLM replies are not reproducible token for token;
-the raw replies are saved instead.
+the raw replies are saved instead. Z3 is the one check with a limit in seconds (10 s on the hard puzzles), so
+the number of hard puzzles it finishes can differ by one between runs of `verify`. MiniSat and CaDiCaL
+run without a limit and decide every puzzle.
 
 ## Using the generator directly
 
